@@ -1,0 +1,9 @@
+alert_id,title,severity,ip,user,host,source
+A-1001,Impossible travel sign-in,High,203.0.113.45,user01@lab.example,N/A,alerts.json
+A-1002,Multiple failed sign-ins,Medium,198.51.100.7,user03@lab.example,N/A,alerts.json
+A-1003,Suspicious PowerShell execution,High,N/A,N/A,WS-LAB-01,alerts.json
+A-1004,Sign-in from new country,Low,192.0.2.44,user05@lab.example,N/A,alerts.json
+A-1005,Unusual mailbox rule,N/A,N/A,N/A,N/A,alerts.json
+B-2001,Malware detected on host,High,N/A,N/A,WS-LAB-02,alerts.jsonl
+B-2002,Multiple failed sign-ins,Medium,198.51.100.20,user05@lab.example,N/A,alerts.jsonl
+B-2003,Password spray suspected,Medium,203.0.113.45,N/A,N/A,alerts.jsonl

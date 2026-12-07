@@ -1,0 +1,47 @@
+// DE-101 synthetic test data. All data is synthetic and was created in an authorized lab.
+// The DE-101 rule reads Events. Here, Events is fed by the test cases below.
+// In real use, one line replaces the test cases: let Events = SecurityEvent;
+let base = bin(now(), 10m) - 10m; // start of the last complete 10-minute bin
+// DE101-01-TP: 12 events for one account from one IP, 10 seconds apart
+let tp = range i from 0 to 11 step 1
+| extend TimeGenerated = base + 1m + 10s * i, EventID = int(4625), TargetAccount = @"LAB\lab-user01", TargetUserName = "lab-user01", IpAddress = "203.0.113.10", TestCase = "DE101-01-TP"
+| project-away i;
+// DE101-02-BENIGN-TYPOS: a user mistypes the password 3 times
+let typos = datatable(Offset:timespan, TargetAccount:string, TargetUserName:string, IpAddress:string)
+[
+    120s, @"LAB\lab-user02", "lab-user02", "10.10.5.21",
+    135s, @"LAB\lab-user02", "lab-user02", "10.10.5.21",
+    160s, @"LAB\lab-user02", "lab-user02", "10.10.5.21"
+]
+| extend TimeGenerated = base + Offset, EventID = int(4625), TestCase = "DE101-02-BENIGN-TYPOS"
+| project-away Offset;
+// DE101-03-BELOW: 9 events, one below the threshold of 10
+let below = range i from 0 to 8 step 1
+| extend TimeGenerated = base + 3m + 10s * i, EventID = int(4625), TargetAccount = @"LAB\lab-user03", TargetUserName = "lab-user03", IpAddress = "198.51.100.20", TestCase = "DE101-03-BELOW"
+| project-away i;
+// DE101-04-AT-THRESHOLD: exactly 10 events
+let at_threshold = range i from 0 to 9 step 1
+| extend TimeGenerated = base + 4m + 10s * i, EventID = int(4625), TargetAccount = @"LAB\lab-user04", TargetUserName = "lab-user04", IpAddress = "198.51.100.30", TestCase = "DE101-04-AT-THRESHOLD"
+| project-away i;
+// DE101-05-BOUNDARY: 12 events, 6 before and 6 after a 10-minute bin edge (the edge is base + 10m)
+let boundary = range i from 0 to 11 step 1
+| extend TimeGenerated = base + 9m + 10s * i, EventID = int(4625), TargetAccount = @"LAB\lab-user05", TargetUserName = "lab-user05", IpAddress = "192.0.2.50", TestCase = "DE101-05-BOUNDARY"
+| project-away i;
+// DE101-06-NEG-4624: 20 successful logons that the EventID filter must ignore
+let neg_4624 = range i from 0 to 19 step 1
+| extend TimeGenerated = base + 5m + 10s * i, EventID = int(4624), TargetAccount = @"LAB\lab-user06", TargetUserName = "lab-user06", IpAddress = "203.0.113.60", TestCase = "DE101-06-NEG-4624"
+| project-away i;
+// DE101-08-BENIGN-SVC: stale-credential service account, 12 events 15 seconds apart, one bin
+let svc_benign = range i from 0 to 11 step 1
+| extend TimeGenerated = base + 6m + 15s * i, EventID = int(4625), TargetAccount = @"LAB\svc-backup", TargetUserName = "svc-backup", IpAddress = "10.0.5.20", TestCase = "DE101-08-BENIGN-SVC"
+| project-away i;
+// DE101-09-SVC-OTHER-IP: the same account from another IP, 12 events 10 seconds apart, one bin
+let svc_other_ip = range i from 0 to 11 step 1
+| extend TimeGenerated = base + 6m + 10s * i, EventID = int(4625), TargetAccount = @"LAB\svc-backup", TargetUserName = "svc-backup", IpAddress = "10.0.9.15", TestCase = "DE101-09-SVC-OTHER-IP"
+| project-away i;
+let Events = union tp, typos, below, at_threshold, boundary, neg_4624, svc_benign, svc_other_ip
+| extend Computer = "LAB-DC01", LogonType = int(3);
+// Data check: each case must have the rows we intended (12, 3, 9, 10, 12, 20, 12, 12)
+Events
+| summarize count() by TestCase
+| order by TestCase asc

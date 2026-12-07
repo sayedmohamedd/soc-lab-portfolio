@@ -1,0 +1,8 @@
+2026-03-12 10:01:00 proxy BLOCK src=203.0.113.45 dst=192.0.2.80 host=files.example.net
+2026-03-12 10:02:10 edr ALERT host=WS-LAB-02 file=invoice.pdf md5=900150983cd24fb0d6963f7d28e17f72
+2026-03-12 10:02:15 edr ALERT host=WS-LAB-02 process=powershell.exe sha256=ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+2026-03-12 10:03:30 email REPORT url=hxxp://login-check[.]example[.]com/verify sender=billing@example.org
+2026-03-12 10:04:00 analyst NOTE ticket mentions 203[.]0[.]113[.]99 and build 999.10.10.10
+2026-03-12 10:04:40 analyst NOTE sha1 a9993e364706816aba3e25717850c26c9cd0d89d seen; cut-off hash 900150983cd24fb0d6963f7d28e17f7 is not a hash
+2026-03-12 10:05:00 analyst NOTE agent version 10.1.2.3.4 installed on WS-LAB-01
+2026-03-12 10:05:30 proxy ALLOW src=203.0.113.45 host=FILES.EXAMPLE.NET

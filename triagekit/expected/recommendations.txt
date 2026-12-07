@@ -1,0 +1,3 @@
+RECOMMENDATIONS - recommend-only: TriageKit never blocks, disables, isolates or deletes anything.
+SKIPPED 198[.]51[.]100[.]7: on allowlist, no recommendation
+RECOMMEND block 203[.]0[.]113[.]45: needs analyst approval (lead: ssh_log 6 failed, csv_signins 13 failed)

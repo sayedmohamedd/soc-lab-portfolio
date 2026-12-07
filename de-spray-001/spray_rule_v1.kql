@@ -1,0 +1,35 @@
+// Test data for DE-SPRAY-001 (synthetic, lab only)
+let SP_TP_01 = range i from 1 to 15 step 1
+| extend TimeGenerated = datetime(2026-04-06 09:00:00) + i * 30s, EventID = 4625, TargetUserName = strcat("user", tostring(i)), IpAddress = "203.0.113.77", Computer = "LAB-DC01", TestCase = "SP-TP-01";
+let SP_BN_01 = range i from 1 to 3 step 1
+| extend TimeGenerated = datetime(2026-04-06 10:00:00) + i * 30s, EventID = 4625, TargetUserName = "a.hassan", IpAddress = "10.10.5.40", Computer = "LAB-DC01", TestCase = "SP-BN-01";
+let SP_EDGE_01 = range i from 1 to 10 step 1
+| extend TimeGenerated = datetime(2026-04-06 11:00:00) + i * 30s, EventID = 4625, TargetUserName = strcat("edge", tostring(i)), IpAddress = "203.0.113.78", Computer = "LAB-DC01", TestCase = "SP-EDGE-01";
+let SP_EDGE_02 = range i from 1 to 9 step 1
+| extend TimeGenerated = datetime(2026-04-06 12:00:00) + i * 30s, EventID = 4625, TargetUserName = strcat("edge", tostring(i)), IpAddress = "203.0.113.79", Computer = "LAB-DC01", TestCase = "SP-EDGE-02";
+let SP_BN_02 = range i from 1 to 25 step 1
+| extend TimeGenerated = datetime(2026-04-06 13:00:00) + i * 10s, EventID = 4625, TargetUserName = strcat("scan", tostring(i)), IpAddress = "198.51.100.25", Computer = "LAB-DC01", TestCase = "SP-BN-02";
+// SP-TUNE-01 (my own case): 12 distinct accounts from 198.51.100.26, a different IP from the approved scanner, inside one 10-minute window
+let SP_TUNE_01 = range i from 1 to 12 step 1
+| extend TimeGenerated = datetime(2026-04-06 14:00:00) + i * 30s, EventID = 4625, TargetUserName = strcat("tune", tostring(i)), IpAddress = "198.51.100.26", Computer = "LAB-DC01", TestCase = "SP-TUNE-01";
+let SP_NEG_01 = range i from 1 to 20 step 1
+| extend TimeGenerated = datetime(2026-04-06 15:00:00) + i * 10s, EventID = 4624, TargetUserName = strcat("ok", tostring(i)), IpAddress = "10.10.5.60", Computer = "LAB-DC01", TestCase = "SP-NEG-01";
+let Events = union SP_TP_01, SP_BN_01, SP_EDGE_01, SP_EDGE_02, SP_BN_02, SP_TUNE_01, SP_NEG_01;
+// DE-SPRAY-001 v1: password spraying (ATT&CK T1110.003), untuned
+// Idea: one source IP fails to sign in to many different accounts inside one 10-minute window.
+// Data source: Windows Security Event ID 4625 (an account failed to log on).
+// Production changes: Events becomes SecurityEvent and a "TimeGenerated > ago(lookback)" filter is added.
+let bin_size = 10m;          // length of one time window
+let account_threshold = 10;  // distinct accounts per IP in one window (the real detection threshold)
+Events
+| where EventID == 4625
+// Group by IP and bin only. TargetUserName must NOT be in the by clause, or every account is its own row and DistinctAccounts is always 1.
+| summarize DistinctAccounts = dcount(TargetUserName),
+            FailedCount = count(),
+            Accounts = make_set(TargetUserName, 50),
+            FirstSeen = min(TimeGenerated),
+            LastSeen = max(TimeGenerated)
+    by IpAddress, bin(TimeGenerated, bin_size)
+| where DistinctAccounts >= account_threshold
+| project IpAddress, DistinctAccounts, FailedCount, Accounts, FirstSeen, LastSeen
+| order by IpAddress asc

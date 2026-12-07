@@ -1,0 +1,6 @@
+// DE-103 converted KQL test. All data is synthetic and was created in an authorized lab.
+// Source: conversions/DE-103_kql.txt (sigma-cli 2.0.1, kusto backend, microsoft_xdr pipeline).
+// Changed for testing: the table name DeviceProcessEvents is replaced by Events. Nothing else is changed.
+// To run: paste the let Events statement from tests/DE-103_events.kql above this query, select both and run.
+Events
+| where (FolderPath endswith "\\reg.exe" and (ProcessCommandLine contains " save " or ProcessCommandLine contains " export ")) and (ProcessCommandLine contains "hklm\\sam" or ProcessCommandLine contains "hkey_local_machine\\sam") and (not(InitiatingProcessFolderPath =~ "C:\\LabTools\\HiveBackup\\hivebackup.exe"))

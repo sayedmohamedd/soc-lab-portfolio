@@ -1,0 +1,11 @@
+ioc,type,origin,status,score,reports,source,checked_at,note
+192[.]0[.]2[.]80,ip,notes,ok,12,1,lab-intel,2026-03-12T12:00:00Z,'=SUM(1+2) lab note
+198[.]51[.]100[.]7,ip,ssh_log,ok,0,0,lab-intel,2026-03-12T12:00:00Z,N/A
+203[.]0[.]113[.]45,ip,csv_signins+notes+ssh_log,ok,85,41,lab-intel,2026-03-12T12:00:00Z,N/A
+203[.]0[.]113[.]99,ip,notes,bad_data,N/A,N/A,lab-intel,2026-03-12T12:00:00Z,score is not a number: high
+example[.]org,domain,notes,not_enriched,N/A,N/A,N/A,N/A,only IPs are enriched
+files[.]example[.]net,domain,notes,not_enriched,N/A,N/A,N/A,N/A,only IPs are enriched
+login-check[.]example[.]com,domain,notes,not_enriched,N/A,N/A,N/A,N/A,only IPs are enriched
+900150983cd24fb0d6963f7d28e17f72,md5,notes,not_enriched,N/A,N/A,N/A,N/A,only IPs are enriched
+a9993e364706816aba3e25717850c26c9cd0d89d,sha1,notes,not_enriched,N/A,N/A,N/A,N/A,only IPs are enriched
+ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad,sha256,notes,not_enriched,N/A,N/A,N/A,N/A,only IPs are enriched

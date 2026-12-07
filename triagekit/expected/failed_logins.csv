@@ -1,0 +1,8 @@
+source,ip,failed,distinct_users,lead,pattern,success_followed
+ssh_log,203.0.113.45,6,6,LEAD,"few attempts per user, many users",yes
+ssh_log,198.51.100.7,5,1,LEAD,"many attempts, one user",no
+ssh_log,192.0.2.77,4,1,no,below threshold,no
+ssh_log,192.0.2.10,2,1,no,below threshold,yes
+csv_signins,203.0.113.45,13,2,LEAD,mixed pattern,no
+csv_signins,198.51.100.20,3,1,no,below threshold,no
+csv_signins,198.51.100.7,2,1,no,below threshold,no

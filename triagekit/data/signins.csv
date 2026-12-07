@@ -1,0 +1,9 @@
+timestamp,user,src_ip,result,failed_count
+2026-03-10T08:01:12Z,user01@lab.example,203.0.113.45,Failure,7
+2026-03-10T08:03:40Z,user02@lab.example,203.0.113.45,FAILURE,6
+2026-03-10T08:10:05Z,user03@lab.example,198.51.100.7,failure,2
+2026-03-10T08:15:22Z,user04@lab.example,192.0.2.10,Success,0
+2026-03-10T08:21:09Z,user05@lab.example,198.51.100.20,Failure,3
+2026-03-10T08:22:00Z,user06@lab.example,198.51.100.20,Failure,x
+2026-03-10T08:25:00Z,user07@lab.example,192.0.2.44,,1
+2026-03-10T08:30:00Z,user08@lab.example,203.0.113.99,Success,0

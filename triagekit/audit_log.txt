@@ -1,0 +1,20 @@
+2026-12-06T16:26:24Z | INFO | start: input=data out=.
+2026-12-06T16:26:24Z | INFO | read ssh_log (ssh_auth.log): 19 records, 1 bad
+2026-12-06T16:26:24Z | WARN | ssh_log: skipped line 19: invalid IP address '999.10.10.10'
+2026-12-06T16:26:24Z | INFO | lead 203[.]0[.]113[.]45 from ssh_log: 6 failed (few attempts per user, many users)
+2026-12-06T16:26:24Z | INFO | lead 198[.]51[.]100[.]7 from ssh_log: 5 failed (many attempts, one user)
+2026-12-06T16:26:24Z | INFO | read csv_signins (signins.csv): 6 records, 2 bad
+2026-12-06T16:26:24Z | WARN | csv_signins: skipped row 6: failed_count 'x' is not a number
+2026-12-06T16:26:24Z | WARN | csv_signins: skipped row 7: missing or unknown result ''
+2026-12-06T16:26:24Z | INFO | lead 203[.]0[.]113[.]45 from csv_signins: 13 failed (mixed pattern)
+2026-12-06T16:26:24Z | INFO | read alerts_json (alerts.json): 5 records, 1 bad
+2026-12-06T16:26:24Z | WARN | alerts_json: skipped item 6: alert is not a JSON object
+2026-12-06T16:26:24Z | INFO | read alerts_jsonl (alerts.jsonl): 3 records, 1 bad
+2026-12-06T16:26:24Z | WARN | alerts_jsonl: skipped line 3: not valid JSON
+2026-12-06T16:26:24Z | INFO | extracted 10 unique IOCs
+2026-12-06T16:26:24Z | INFO | enrichment 192.0.2.80: status=ok source=lab-intel
+2026-12-06T16:26:24Z | INFO | enrichment 198.51.100.7: status=ok source=lab-intel
+2026-12-06T16:26:24Z | INFO | enrichment 203.0.113.45: status=ok source=lab-intel
+2026-12-06T16:26:24Z | INFO | enrichment 203.0.113.99: status=bad_data source=lab-intel
+2026-12-06T16:26:24Z | INFO | wrote report.csv (10 rows), recommendations.txt, failed_logins.csv, alerts.csv
+2026-12-06T16:26:24Z | INFO | done: no action was taken, recommendations need analyst approval

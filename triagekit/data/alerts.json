@@ -1,0 +1,8 @@
+[
+  {"alert_id": "A-1001", "title": "Impossible travel sign-in", "severity": "High", "entities": {"ip": "203.0.113.45", "user": "user01@lab.example"}},
+  {"alert_id": "A-1002", "title": "Multiple failed sign-ins", "severity": "Medium", "entities": {"ip": "198.51.100.7", "user": "user03@lab.example"}},
+  {"alert_id": "A-1003", "title": "Suspicious PowerShell execution", "severity": "High", "entities": {"host": "WS-LAB-01"}},
+  {"alert_id": "A-1004", "title": "Sign-in from new country", "severity": "Low", "entities": {"ip": "192.0.2.44", "user": "user05@lab.example"}},
+  {"alert_id": "A-1005", "title": "Unusual mailbox rule", "entities": {}},
+  "this entry is not an alert object"
+]

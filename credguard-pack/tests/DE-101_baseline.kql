@@ -1,0 +1,26 @@
+// DE-101 normal-day baseline. All data is synthetic and was created in an authorized lab.
+// Purpose: measure how many 4625 events one account and IP pair has in one 10-minute bin on a normal day.
+// Deterministic: counts come from i % 4, not rand(), so every run gives the same numbers.
+let dayStart = startofday(now()) - 1d; // yesterday at 00:00, so every bin starts on a 10-minute edge
+let binSize = 10m;                     // the same bin as the DE-101 rule
+// Humans: 30 accounts, each on its own workstation, over a working day of 48 bins (8 hours).
+// Each account and bin gets i % 4 events: 0, 1, 2 or 3. A cell with 0 adds no events.
+let humans = range i from 0 to 1439 step 1
+| extend u = i % 30, w = i / 30, Failures = i % 4
+| where Failures > 0
+| mv-expand n = range(1, Failures, 1) to typeof(long)
+| extend TimeGenerated = dayStart + binSize * w + 1m + 20s * n, EventID = int(4625), TargetAccount = strcat(@"LAB\lab-user", tostring(101 + u)), IpAddress = strcat("10.10.6.", tostring(101 + u)), Population = "human accounts"
+| project Population, TimeGenerated, EventID, TargetAccount, IpAddress;
+// svc-backup: the known service account with a stale credential (DE101-08-BENIGN-SVC), 12 events in every bin.
+// Built on its own so its numbers stay visible and never hide inside the human numbers.
+let svc_backup = range i from 0 to 575 step 1
+| extend w = i / 12, n = i % 12
+| extend TimeGenerated = dayStart + binSize * w + 2m + 30s * n, EventID = int(4625), TargetAccount = @"LAB\svc-backup", IpAddress = "10.0.5.20", Population = "svc-backup (known benign)"
+| project Population, TimeGenerated, EventID, TargetAccount, IpAddress;
+let Baseline = union humans, svc_backup;
+// Measure: events per account, IP and 10-minute bin, then the distribution of those counts
+Baseline
+| where EventID == 4625
+| summarize FailureCount = count() by Population, TargetAccount, IpAddress, bin(TimeGenerated, binSize)
+| summarize percentiles(FailureCount, 50, 95, 99), max(FailureCount) by Population
+| order by Population asc

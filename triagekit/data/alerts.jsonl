@@ -1,0 +1,4 @@
+{"alert_id": "B-2001", "title": "Malware detected on host", "severity": "High", "entities": {"host": "WS-LAB-02"}}
+{"alert_id": "B-2002", "title": "Multiple failed sign-ins", "severity": "Medium", "entities": {"ip": "198.51.100.20", "user": "user05@lab.example"}}
+{this line is not valid json}
+{"alert_id": "B-2003", "title": "Password spray suspected", "severity": "Medium", "entities": {"ip": "203.0.113.45"}}

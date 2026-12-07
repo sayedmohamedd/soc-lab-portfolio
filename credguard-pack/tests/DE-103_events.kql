@@ -1,0 +1,7 @@
+let Events = datatable(TimeGenerated:datetime, FolderPath:string, ProcessCommandLine:string, InitiatingProcessFolderPath:string, TestCase:string) [ datetime(2026-11-02 10:00:00), @"C:\Windows\System32\reg.exe", @"reg.exe save HKLM\SAM C:\Users\Public\sam.save", @"C:\Windows\System32\cmd.exe", "DE103-01-TP-SAVE", // TEXT ONLY - NOT EXECUTED: synthetic lab data, every command line is a string in a table
+    datetime(2026-11-02 10:05:00), @"C:\WINDOWS\SYSTEM32\REG.EXE", @"REG.EXE SaVe hklm\sam C:\Temp\s1.hiv", @"C:\Windows\System32\cmd.exe", "DE103-02-TP-CASE",
+    datetime(2026-11-02 10:10:00), @"C:\Windows\System32\reg.exe", @"reg.exe export HKLM\SAM C:\Temp\sam.reg", @"C:\Windows\System32\cmd.exe", "DE103-03-TP-EXPORT",
+    datetime(2026-11-02 10:15:00), @"C:\Windows\System32\reg.exe", @"reg.exe query HKLM\SAM\SAM\Domains", @"C:\Windows\System32\cmd.exe", "DE103-04-BENIGN-QUERY",
+    datetime(2026-11-02 10:20:00), @"C:\Windows\System32\notepad.exe", @"notepad.exe C:\Users\Public\notes.txt", @"C:\Windows\explorer.exe", "DE103-05-NEG-OTHER",
+    datetime(2026-11-02 10:25:00), @"C:\Windows\System32\reg.exe", @"reg.exe save HKLM\SAM D:\LabBackup\sam.hiv", @"C:\LabTools\HiveBackup\hivebackup.exe", "DE103-06-BENIGN-LABTOOL"
+]; Events | summarize count() by TestCase | order by TestCase asc // Data check: each case must have exactly one row

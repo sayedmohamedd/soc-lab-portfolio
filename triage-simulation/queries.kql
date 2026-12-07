@@ -1,0 +1,127 @@
+// Queue - one row per source IP and log source
+let Events = union (datatable(TimeGenerated:datetime, EventID:long, Account:string, SourceIP:string, Source:string)
+[
+datetime(2026-03-02T03:10:01Z),4625,"ahmed.k","203.0.113.45","WinLogon",
+datetime(2026-03-02T03:10:03Z),4625,"sara.m","203.0.113.45","WinLogon",
+datetime(2026-03-02T03:10:05Z),4625,"mona.a","203.0.113.45","WinLogon",
+datetime(2026-03-02T03:10:07Z),4625,"youssef.t","203.0.113.45","WinLogon",
+datetime(2026-03-02T03:11:40Z),4624,"youssef.t","203.0.113.45","WinLogon",
+datetime(2026-03-14T08:01:12Z),4625,"m.hassan@lab.example.com","203.0.113.45","SignIn",
+datetime(2026-03-14T08:01:15Z),4625,"s.adel@lab.example.com","203.0.113.45","SignIn",
+datetime(2026-03-14T08:01:19Z),4625,"k.nabil@lab.example.com","203.0.113.45","SignIn",
+datetime(2026-03-14T08:01:24Z),4624,"r.fathy@lab.example.com","203.0.113.45","SignIn"
+]),
+(range i from 1 to 15 step 1 | project TimeGenerated=datetime(2026-04-06 09:00:00)+i*30s, EventID=4625, Account=strcat("user",tostring(i)), SourceIP="203.0.113.77", Source="WinLogon"),
+(range i from 1 to 25 step 1 | project TimeGenerated=datetime(2026-04-06 13:00:00)+i*10s, EventID=4625, Account=strcat("scan",tostring(i)), SourceIP="198.51.100.25", Source="WinLogon"),
+(range i from 1 to 12 step 1 | project TimeGenerated=datetime(2026-04-06 14:00:00)+i*30s, EventID=4625, Account=strcat("tune",tostring(i)), SourceIP="198.51.100.26", Source="WinLogon");
+Events
+| summarize Failed=countif(EventID==4625), Succeeded=countif(EventID==4624), Accounts=dcount(Account), First=min(TimeGenerated), Last=max(TimeGenerated) by SourceIP, Source
+| order by First asc
+
+// A-1 - timeline of 203.0.113.45 in Windows logon events
+let Events = union (datatable(TimeGenerated:datetime, EventID:long, Account:string, SourceIP:string, Source:string)
+[
+datetime(2026-03-02T03:10:01Z),4625,"ahmed.k","203.0.113.45","WinLogon",
+datetime(2026-03-02T03:10:03Z),4625,"sara.m","203.0.113.45","WinLogon",
+datetime(2026-03-02T03:10:05Z),4625,"mona.a","203.0.113.45","WinLogon",
+datetime(2026-03-02T03:10:07Z),4625,"youssef.t","203.0.113.45","WinLogon",
+datetime(2026-03-02T03:11:40Z),4624,"youssef.t","203.0.113.45","WinLogon",
+datetime(2026-03-14T08:01:12Z),4625,"m.hassan@lab.example.com","203.0.113.45","SignIn",
+datetime(2026-03-14T08:01:15Z),4625,"s.adel@lab.example.com","203.0.113.45","SignIn",
+datetime(2026-03-14T08:01:19Z),4625,"k.nabil@lab.example.com","203.0.113.45","SignIn",
+datetime(2026-03-14T08:01:24Z),4624,"r.fathy@lab.example.com","203.0.113.45","SignIn"
+]),
+(range i from 1 to 15 step 1 | project TimeGenerated=datetime(2026-04-06 09:00:00)+i*30s, EventID=4625, Account=strcat("user",tostring(i)), SourceIP="203.0.113.77", Source="WinLogon"),
+(range i from 1 to 25 step 1 | project TimeGenerated=datetime(2026-04-06 13:00:00)+i*10s, EventID=4625, Account=strcat("scan",tostring(i)), SourceIP="198.51.100.25", Source="WinLogon"),
+(range i from 1 to 12 step 1 | project TimeGenerated=datetime(2026-04-06 14:00:00)+i*30s, EventID=4625, Account=strcat("tune",tostring(i)), SourceIP="198.51.100.26", Source="WinLogon");
+Events
+| where SourceIP == "203.0.113.45" and Source == "WinLogon"
+| project TimeGenerated, EventID, Account
+| order by TimeGenerated asc
+
+// A-2 - timeline of 203.0.113.45 in the sign-in log
+let Events = union (datatable(TimeGenerated:datetime, EventID:long, Account:string, SourceIP:string, Source:string)
+[
+datetime(2026-03-02T03:10:01Z),4625,"ahmed.k","203.0.113.45","WinLogon",
+datetime(2026-03-02T03:10:03Z),4625,"sara.m","203.0.113.45","WinLogon",
+datetime(2026-03-02T03:10:05Z),4625,"mona.a","203.0.113.45","WinLogon",
+datetime(2026-03-02T03:10:07Z),4625,"youssef.t","203.0.113.45","WinLogon",
+datetime(2026-03-02T03:11:40Z),4624,"youssef.t","203.0.113.45","WinLogon",
+datetime(2026-03-14T08:01:12Z),4625,"m.hassan@lab.example.com","203.0.113.45","SignIn",
+datetime(2026-03-14T08:01:15Z),4625,"s.adel@lab.example.com","203.0.113.45","SignIn",
+datetime(2026-03-14T08:01:19Z),4625,"k.nabil@lab.example.com","203.0.113.45","SignIn",
+datetime(2026-03-14T08:01:24Z),4624,"r.fathy@lab.example.com","203.0.113.45","SignIn"
+]),
+(range i from 1 to 15 step 1 | project TimeGenerated=datetime(2026-04-06 09:00:00)+i*30s, EventID=4625, Account=strcat("user",tostring(i)), SourceIP="203.0.113.77", Source="WinLogon"),
+(range i from 1 to 25 step 1 | project TimeGenerated=datetime(2026-04-06 13:00:00)+i*10s, EventID=4625, Account=strcat("scan",tostring(i)), SourceIP="198.51.100.25", Source="WinLogon"),
+(range i from 1 to 12 step 1 | project TimeGenerated=datetime(2026-04-06 14:00:00)+i*30s, EventID=4625, Account=strcat("tune",tostring(i)), SourceIP="198.51.100.26", Source="WinLogon");
+Events
+| where SourceIP == "203.0.113.45" and Source == "SignIn"
+| project TimeGenerated, EventID, Account
+| order by TimeGenerated asc
+
+// A-3 - 203.0.113.77 failures and any success from it or on its target accounts
+let Events = union (datatable(TimeGenerated:datetime, EventID:long, Account:string, SourceIP:string, Source:string)
+[
+datetime(2026-03-02T03:10:01Z),4625,"ahmed.k","203.0.113.45","WinLogon",
+datetime(2026-03-02T03:10:03Z),4625,"sara.m","203.0.113.45","WinLogon",
+datetime(2026-03-02T03:10:05Z),4625,"mona.a","203.0.113.45","WinLogon",
+datetime(2026-03-02T03:10:07Z),4625,"youssef.t","203.0.113.45","WinLogon",
+datetime(2026-03-02T03:11:40Z),4624,"youssef.t","203.0.113.45","WinLogon",
+datetime(2026-03-14T08:01:12Z),4625,"m.hassan@lab.example.com","203.0.113.45","SignIn",
+datetime(2026-03-14T08:01:15Z),4625,"s.adel@lab.example.com","203.0.113.45","SignIn",
+datetime(2026-03-14T08:01:19Z),4625,"k.nabil@lab.example.com","203.0.113.45","SignIn",
+datetime(2026-03-14T08:01:24Z),4624,"r.fathy@lab.example.com","203.0.113.45","SignIn"
+]),
+(range i from 1 to 15 step 1 | project TimeGenerated=datetime(2026-04-06 09:00:00)+i*30s, EventID=4625, Account=strcat("user",tostring(i)), SourceIP="203.0.113.77", Source="WinLogon"),
+(range i from 1 to 25 step 1 | project TimeGenerated=datetime(2026-04-06 13:00:00)+i*10s, EventID=4625, Account=strcat("scan",tostring(i)), SourceIP="198.51.100.25", Source="WinLogon"),
+(range i from 1 to 12 step 1 | project TimeGenerated=datetime(2026-04-06 14:00:00)+i*30s, EventID=4625, Account=strcat("tune",tostring(i)), SourceIP="198.51.100.26", Source="WinLogon");
+let targets = Events | where SourceIP == "203.0.113.77" | distinct Account;
+Events
+| where SourceIP == "203.0.113.77" or Account in (targets)
+| summarize Failed=countif(EventID==4625), Succeeded=countif(EventID==4624), Accounts=dcount(Account), First=min(TimeGenerated), Last=max(TimeGenerated)
+
+// A-4 - 198.51.100.26 failures and any success from it or on its target accounts
+let Events = union (datatable(TimeGenerated:datetime, EventID:long, Account:string, SourceIP:string, Source:string)
+[
+datetime(2026-03-02T03:10:01Z),4625,"ahmed.k","203.0.113.45","WinLogon",
+datetime(2026-03-02T03:10:03Z),4625,"sara.m","203.0.113.45","WinLogon",
+datetime(2026-03-02T03:10:05Z),4625,"mona.a","203.0.113.45","WinLogon",
+datetime(2026-03-02T03:10:07Z),4625,"youssef.t","203.0.113.45","WinLogon",
+datetime(2026-03-02T03:11:40Z),4624,"youssef.t","203.0.113.45","WinLogon",
+datetime(2026-03-14T08:01:12Z),4625,"m.hassan@lab.example.com","203.0.113.45","SignIn",
+datetime(2026-03-14T08:01:15Z),4625,"s.adel@lab.example.com","203.0.113.45","SignIn",
+datetime(2026-03-14T08:01:19Z),4625,"k.nabil@lab.example.com","203.0.113.45","SignIn",
+datetime(2026-03-14T08:01:24Z),4624,"r.fathy@lab.example.com","203.0.113.45","SignIn"
+]),
+(range i from 1 to 15 step 1 | project TimeGenerated=datetime(2026-04-06 09:00:00)+i*30s, EventID=4625, Account=strcat("user",tostring(i)), SourceIP="203.0.113.77", Source="WinLogon"),
+(range i from 1 to 25 step 1 | project TimeGenerated=datetime(2026-04-06 13:00:00)+i*10s, EventID=4625, Account=strcat("scan",tostring(i)), SourceIP="198.51.100.25", Source="WinLogon"),
+(range i from 1 to 12 step 1 | project TimeGenerated=datetime(2026-04-06 14:00:00)+i*30s, EventID=4625, Account=strcat("tune",tostring(i)), SourceIP="198.51.100.26", Source="WinLogon");
+let targets = Events | where SourceIP == "198.51.100.26" | distinct Account;
+Events
+| where SourceIP == "198.51.100.26" or Account in (targets)
+| summarize Failed=countif(EventID==4625), Succeeded=countif(EventID==4624), Accounts=dcount(Account), First=min(TimeGenerated), Last=max(TimeGenerated)
+
+// A-5 - 198.51.100.25 against the lab allowlist entry
+let Events = union (datatable(TimeGenerated:datetime, EventID:long, Account:string, SourceIP:string, Source:string)
+[
+datetime(2026-03-02T03:10:01Z),4625,"ahmed.k","203.0.113.45","WinLogon",
+datetime(2026-03-02T03:10:03Z),4625,"sara.m","203.0.113.45","WinLogon",
+datetime(2026-03-02T03:10:05Z),4625,"mona.a","203.0.113.45","WinLogon",
+datetime(2026-03-02T03:10:07Z),4625,"youssef.t","203.0.113.45","WinLogon",
+datetime(2026-03-02T03:11:40Z),4624,"youssef.t","203.0.113.45","WinLogon",
+datetime(2026-03-14T08:01:12Z),4625,"m.hassan@lab.example.com","203.0.113.45","SignIn",
+datetime(2026-03-14T08:01:15Z),4625,"s.adel@lab.example.com","203.0.113.45","SignIn",
+datetime(2026-03-14T08:01:19Z),4625,"k.nabil@lab.example.com","203.0.113.45","SignIn",
+datetime(2026-03-14T08:01:24Z),4624,"r.fathy@lab.example.com","203.0.113.45","SignIn"
+]),
+(range i from 1 to 15 step 1 | project TimeGenerated=datetime(2026-04-06 09:00:00)+i*30s, EventID=4625, Account=strcat("user",tostring(i)), SourceIP="203.0.113.77", Source="WinLogon"),
+(range i from 1 to 25 step 1 | project TimeGenerated=datetime(2026-04-06 13:00:00)+i*10s, EventID=4625, Account=strcat("scan",tostring(i)), SourceIP="198.51.100.25", Source="WinLogon"),
+(range i from 1 to 12 step 1 | project TimeGenerated=datetime(2026-04-06 14:00:00)+i*30s, EventID=4625, Account=strcat("tune",tostring(i)), SourceIP="198.51.100.26", Source="WinLogon");
+let allowlist = datatable(SourceIP:string, Owner:string, Expires:datetime)
+["198.51.100.25","Lab Vulnerability Management (lab)",datetime(2027-03-06)];
+Events
+| where SourceIP == "198.51.100.25"
+| summarize Failed=countif(EventID==4625), Succeeded=countif(EventID==4624), Accounts=dcount(Account), First=min(TimeGenerated), Last=max(TimeGenerated) by SourceIP
+| join kind=leftouter allowlist on SourceIP
+| extend EntryActive = Expires > now()

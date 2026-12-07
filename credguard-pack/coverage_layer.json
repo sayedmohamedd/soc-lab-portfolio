@@ -1,0 +1,32 @@
+{
+  "name": "CredGuard Credential Access Coverage",
+  "versions": {
+    "attack": "16",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Honest Credential Access coverage for the CredGuard rule pack, built in an authorized lab with synthetic data. Score key: 0 no detection; 1 tested on synthetic data only, data empty or not verified in the workspace; 2 tested and data verified in the workspace; 3 approved, in production and tuned on real data. When the evidence is uncertain, the lower score is used. Each score matches coverage_matrix.md.",
+  "gradient": {
+    "colors": ["#ff6666ff", "#ffe766ff", "#8ec843ff"],
+    "minValue": 0,
+    "maxValue": 3
+  },
+  "techniques": [
+    {
+      "techniqueID": "T1110.001",
+      "score": 1,
+      "comment": "DE-101 (KQL). Tested on synthetic data only: 8 of 9 cases match Expected. Data not verified: no workspace data check was run. Known gaps: bin boundary (DE101-05 differs from Expected), low-and-slow. Lower score: data not verified in the workspace."
+    },
+    {
+      "techniqueID": "T1110.003",
+      "score": 1,
+      "comment": "DE-102 (KQL). Tested on synthetic data only: 6 of 6 cases and both cross-runs match Expected. Data not verified: no workspace data check was run. Known gaps: low-and-slow, sprays across many IPs, shared NAT noise. Lower score: data not verified in the workspace."
+    },
+    {
+      "techniqueID": "T1003.002",
+      "score": 1,
+      "comment": "DE-103 (Sigma to KQL). Tested on 6 synthetic rows in Azure Data Explorer only: 6 of 6 match Expected. Needs command line logging: not verified in a workspace, no Sysmon data connected. DeviceProcessEvents may not exist in the workspace. Lower score: data not verified."
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+DeviceProcessEvents
+| where (FolderPath endswith "\\reg.exe" and (ProcessCommandLine contains " save " or ProcessCommandLine contains " export ")) and (ProcessCommandLine contains "hklm\\sam" or ProcessCommandLine contains "hkey_local_machine\\sam") and (not(InitiatingProcessFolderPath =~ "C:\\LabTools\\HiveBackup\\hivebackup.exe"))

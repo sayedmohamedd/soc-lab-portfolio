@@ -1,0 +1,22 @@
+Mar 10 08:01:12 lab-web01 sshd[2101]: Failed password for root from 203.0.113.45 port 51001 ssh2
+Mar 10 08:01:15 lab-web01 sshd[2103]: Failed password for invalid user admin from 203.0.113.45 port 51010 ssh2
+Mar 10 08:01:19 lab-web01 sshd[2105]: Failed password for invalid user test from 203.0.113.45 port 51022 ssh2
+Mar 10 08:01:23 lab-web01 sshd[2107]: Failed password for guest from 203.0.113.45 port 51030 ssh2
+Mar 10 08:01:31 lab-web01 sshd[2109]: Failed password for invalid user oracle from 203.0.113.45 port 51041 ssh2
+Mar 10 08:01:40 lab-web01 sshd[2111]: Failed password for invalid user ubuntu from 203.0.113.45 port 51052 ssh2
+Mar 10 08:02:02 lab-web01 sshd[2120]: Failed password for deploy from 192.0.2.10 port 40412 ssh2
+Mar 10 08:02:30 lab-web01 sshd[2124]: Failed password for deploy from 192.0.2.10 port 40420 ssh2
+Mar 10 08:02:41 lab-web01 sshd[2126]: Accepted password for deploy from 192.0.2.10 port 40431 ssh2
+Mar 10 08:03:05 lab-web01 sshd[2130]: Failed password for invalid user admin from 198.51.100.7 port 50200 ssh2
+Mar 10 08:03:09 lab-web01 sshd[2132]: Failed password for invalid user admin from 198.51.100.7 port 50208 ssh2
+Mar 10 08:03:14 lab-web01 sshd[2134]: Failed password for invalid user admin from 198.51.100.7 port 50216 ssh2
+Mar 10 08:03:20 lab-web01 sshd[2136]: Failed password for invalid user admin from 198.51.100.7 port 50224 ssh2
+Mar 10 08:03:27 lab-web01 sshd[2138]: Failed password for invalid user admin from 198.51.100.7 port 50232 ssh2
+Mar 10 08:04:00 lab-web01 sshd[2140]: Failed password for svc-backup from 192.0.2.77 port 42000 ssh2
+Mar 10 08:04:05 lab-web01 sshd[2142]: Failed password for svc-backup from 192.0.2.77 port 42008 ssh2
+Mar 10 08:04:10 lab-web01 sshd[2144]: Failed password for svc-backup from 192.0.2.77 port 42016 ssh2
+Mar 10 08:04:15 lab-web01 sshd[2146]: Failed password for svc-backup from 192.0.2.77 port 42024 ssh2
+Mar 10 08:05:10 lab-web01 sshd[2150]: Failed password for root from 999.10.10.10 port 51999 ssh2
+
+Mar 10 08:05:20 lab-web01 sshd[2152]: pam_unix(sshd:session): session opened for user deploy
+Mar 10 08:06:44 lab-web01 sshd[2160]: Accepted password for guest from 203.0.113.45 port 51101 ssh2

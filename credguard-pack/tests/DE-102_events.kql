@@ -1,0 +1,40 @@
+// DE-102 synthetic test data. All data is synthetic and was created in an authorized lab.
+// The DE-102 rule reads Events. Here, Events is fed by the test cases below.
+// In real use, one line replaces the test cases: let Events = SecurityEvent;
+let base = bin(now(), 10m) - 10m; // start of the last complete 10-minute bin, the same base as DE-101
+// DE102-01-TP-SPRAY: one event each for 12 different accounts from one IP
+let spray_tp = range i from 1 to 12 step 1
+| extend TimeGenerated = base + 1m + 15s * i, EventID = int(4625), TargetUserName = strcat("lab-user", tostring(i)), IpAddress = "198.51.100.20", TestCase = "DE102-01-TP-SPRAY"
+| project-away i;
+// DE102-02-TP-2PER: low-rate spray, 2 events each for 8 accounts from one IP
+let spray_2per = range i from 0 to 15 step 1
+| extend TimeGenerated = base + 2m + 20s * i, EventID = int(4625), TargetUserName = strcat("lab-user", tostring(21 + i % 8)), IpAddress = "203.0.113.40", TestCase = "DE102-02-TP-2PER"
+| project-away i;
+// DE102-03-AT: exactly 5 different accounts, the planned threshold
+let at_threshold = range i from 1 to 5 step 1
+| extend TimeGenerated = base + 4m + 20s * i, EventID = int(4625), TargetUserName = strcat("lab-user", tostring(30 + i)), IpAddress = "198.51.100.50", TestCase = "DE102-03-AT"
+| project-away i;
+// DE102-04-BELOW: 4 different accounts, one below the planned threshold
+let below = range i from 1 to 4 step 1
+| extend TimeGenerated = base + 5m + 20s * i, EventID = int(4625), TargetUserName = strcat("lab-user", tostring(40 + i)), IpAddress = "198.51.100.60", TestCase = "DE102-04-BELOW"
+| project-away i;
+// DE102-05-BENIGN-NAT: 3 colleagues behind one office NAT address mistype their passwords
+let benign_nat = datatable(Offset:timespan, TargetUserName:string, IpAddress:string)
+[
+    90s, "lab-user51", "10.10.8.1",
+    200s, "lab-user52", "10.10.8.1",
+    410s, "lab-user53", "10.10.8.1"
+]
+| extend TimeGenerated = base + Offset, EventID = int(4625), TestCase = "DE102-05-BENIGN-NAT"
+| project-away Offset;
+// DE102-06-NEG-4624: 10 successful logons for 10 accounts that the EventID filter must ignore
+let neg_4624 = range i from 1 to 10 step 1
+| extend TimeGenerated = base + 6m + 20s * i, EventID = int(4624), TargetUserName = strcat("lab-user", tostring(60 + i)), IpAddress = "203.0.113.70", TestCase = "DE102-06-NEG-4624"
+| project-away i;
+// One Events variable, the same pattern as DE-101. TargetAccount keeps this data usable by DE-101 for the cross-run.
+let Events = union spray_tp, spray_2per, at_threshold, below, benign_nat, neg_4624
+| extend TargetAccount = strcat(@"LAB\", TargetUserName), Computer = "LAB-DC01", LogonType = int(3);
+// Data check: each case must have the rows we intended (12, 16, 5, 4, 3, 10)
+Events
+| summarize count() by TestCase
+| order by TestCase asc
